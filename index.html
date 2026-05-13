@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>happy birthday</title>
+    <link rel="stylesheet" href="style.css">     
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<div class="container">
+    <div class="fag">
+        <img src="hbd.png" width="350">
+    </div>
+
+    <div class="flag">
+        <img src="flags.png" width="300" class="left">
+        <img src="flags.png" width="300" class="right">
+    </div>
+
+    <div class="ballon">
+        <img src="ballons.png" width="400px">
+    </div>
+
+    <div class="sext">
+        <h1 class="happy">
+            <span>H</span><span>a</span><span>p</span><span>p</span><span>y</span>
+        </h1>
+        <h1 class="birthday">
+            <span>B</span><span>i</span><span>r</span><span>t</span><span>h</span><span>d</span><span>a</span><span>y</span>
+        </h1>
+    </div>
+
+    <div class="cake">
+        <img src="cake.png" width="350">
+    </div>
+    
+    <div class="ct" onclick="showAnswerBox()"> 
+        <img src="ct.gif" width="100" height="100"> 
+    </div>
+
+    <div class="cte" onclick="showKeyBox()">
+        <img src="cte.gif" width="100" height="100"> 
+    </div>
+
+    <!-- MAIL -->
+    <input type="checkbox" id="mailToggle">
+
+    <label for="mailToggle" class="mailBtn">click here</label>
+
+    <div class="boxMail-container">
+        <span class="closeBtn" onclick="closeMail()">✖</span>
+
+        <div class="card2">
+            <h3>as promised an encrypted letter for you</h3>
+            <h2>
+              Idspn xh ndjg qxgiwspn X gtpaan wdet paa ndjg sgtpbh rdbt igjt, pcs iwpi ndj utta bdgt wpeen pcs rdbudgipqat lxiw ndjg axut iwpc tktg qtudgt WQS 💙 
+                <br><br>
+                anyways you can click on the cats one of them has a song for ya and the others have the key to decrypt the message!!
+                <br> to have the key press on the cat on the right!
+            </h2>
+        </div>
+    </div>
+
+    <!-- SONG -->
+    <input type="checkbox" id="toggle">
+
+    <label for="toggle" class="song">
+        <img src="cat.png" width="400" id="aa">
+    </label>
+
+    <audio id="mySong" src="summertime.mp3"></audio>
+
+    <div class="popup">
+        <p>wanna hear a song?</p>
+        <button id="yes" onclick="playMusic()">YESS</button>
+        <button id="no" onclick="stopMusic()">no</button>
+    </div>
+
+    <!-- KEY BOX -->
+    <div class="catPopup" id="keyBox">
+        <span class="closeBtn" onclick="closeKeyBox()">✖</span>
+
+        <p>wanna decrypt the message yourself?</p>
+        <button onclick="showKeyMessage()">yes</button>
+        <button onclick="closeKeyBox()">no</button>
+
+        <div id="keyMessage">
+            key = 15 <br><br>
+            <a href="https://youtu.be/TTaqG1B1weA?si=7E5siw2w_29xDtD7" target="_blank">watch tutorial</a>
+        <p>if you cant the other cat has yhe message decrpted because shes smarter than you</p>
+        </div>
+    </div>
+
+    <div class="catPopup" id="answerBox">
+        <span class="closeBtn" onclick="closeAnswerBox()">✖</span>
+
+        <p>couldn’t decrypt it?</p>
+        <button onclick="showAnswerMessage()">yes</button>
+        <button onclick="closeAnswerBox()">no</button>
+
+        <div id="answerMessage">
+            Today is your b-day I really hope all your dreams come true,
+            and that you feel more happy and comfortable with your life
+            than ever before HBD 💙
+        </div>
+    </div>
+
+</div>
+
+<script>
+function playMusic() {
+    var audio = document.getElementById("mySong");
+    audio.play();
+    document.getElementById("toggle").checked = false;
+}
+
+function stopMusic(){
+    var audio = document.getElementById("mySong");
+    audio.pause();          
+    audio.currentTime = 0;  
+    document.getElementById("toggle").checked = false;
+}
+
+function showKeyBox(){
+    document.getElementById("keyBox").classList.add("show");
+}
+
+function showAnswerBox(){
+    document.getElementById("answerBox").classList.add("show");
+}
+
+function closeMail(){
+    document.getElementById("mailToggle").checked = false;
+}
+
+function closeKeyBox(){
+    document.getElementById("keyBox").classList.remove("show");
+    document.getElementById("keyMessage").style.display = "none";
+}
+
+function closeAnswerBox(){
+    document.getElementById("answerBox").classList.remove("show");
+    document.getElementById("answerMessage").style.display = "none";
+}
+
+function showKeyMessage(){
+    document.getElementById("keyMessage").style.display = "block";
+}
+
+function showAnswerMessage(){
+    document.getElementById("answerMessage").style.display = "block";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,346 @@
+
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+:root{
+    --color-blue: #B5C7DC;
+}
+
+html, body{
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body{
+    background-color: var(--color-blue);
+}
+
+.container{
+    position: relative;
+    width: 1366px;
+    height: 768px;
+    overflow: hidden;
+
+    transform-origin: top left;
+    transform: scale(min(calc(100vw / 1366), calc(100vh / 768)));
+
+    background-image:
+    linear-gradient(0deg, transparent 24%, white 25%, white 26%, transparent 27%),
+    linear-gradient(90deg, transparent 24%, white 25%, white 26%, transparent 27%);
+    background-size:80px 80px;
+}
+
+.flag{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    animation: dropFlag 1s ease-out forwards;
+}
+
+@keyframes dropFlag{
+    from{
+        transform: translateY(-100%);
+    }
+
+    to{
+        transform: translateY(-20px);
+    }
+}
+
+.flag .left{
+    transform: rotate(-1deg) translate(-2px,3px);
+}
+
+.flag .right{
+    transform: rotate(1deg) translate(2px,3px) scaleX(-1);
+}
+
+.fag{
+    display: flex;
+    justify-content: center;
+    transform: translateY(-500px);
+    animation: translateYFag 1s 1s forwards;
+}
+
+@keyframes translateYFag{
+    to{
+        transform: translateY(0);
+    }
+}
+
+.cake{
+    position: absolute;
+    height: 300px;
+    left: 500px;
+    display: flex;
+    justify-content: center;
+    transform: translateY(-700px);
+    animation: translateYcake 2s 2s forwards;
+}
+
+@keyframes translateYcake{
+    to{
+        transform: translateY(0);
+    }
+}
+
+.ct{
+    position: absolute; 
+    height: 350px; 
+    right: 750px; 
+    display: flex; 
+    bottom: -200px; 
+    transform: translateY(-700px); 
+    animation: translateYct 2.9s 2.9s forwards;
+    cursor: pointer;
+    z-index: 999;
+}
+
+@keyframes translateYct{
+    to{
+        transform: translateY(0);
+    } 
+}
+
+.cte{  
+    position: absolute; 
+    height: 350px; 
+    left: 770px; 
+    display: flex;
+    bottom: -200px;
+    transform: translateY(-700px); 
+    animation: translateYcte 2.9s 2.9s forwards;
+    cursor: pointer;
+    z-index: 999;
+}
+
+@keyframes translateYcte{
+    to{
+        transform: translateY(0);
+    } 
+}
+
+.ballon{
+    display: flex;
+    position: absolute;
+    left: 850px;
+    top: 32%;
+    transform: translateY(-700px);
+    animation: translateYb 6.4s 6.4s forwards;
+}
+
+@keyframes translateYb{
+    to{
+        transform: translateY(0);
+    }
+}
+
+.sext{
+    position: absolute;
+    top: 35%;
+    left: 50px;
+    font-size: 2.5rem;
+    color: #24374e;
+    white-space: nowrap;
+    overflow: hidden;
+    width: 0;
+    animation: typing 3s steps(14) 7s forwards;
+}
+
+.sext h1{
+    margin: 0;
+}
+
+@keyframes typing{
+    from{
+        width: 0;
+    }
+
+    to{
+        width: 600px;
+    }
+}
+
+#mailToggle{
+    display: none;
+}
+
+.mailBtn{
+    position: absolute;
+    bottom: 170px;
+    left: 140px;
+    background-color: #52749A;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    z-index: 1000;
+
+    opacity: 0;
+    pointer-events: none;
+    animation: showMailBtn 1s 10s forwards;
+}
+
+@keyframes showMailBtn{
+    to{
+        opacity: 1;
+        pointer-events: auto;
+    }
+}
+
+.boxMail-container{
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 600px;
+    min-height: 300px;
+    transform: translate(-50%, -50%) scale(0);
+    display: flex;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    z-index: 1001;
+    transition: 0.4s;
+}
+
+#mailToggle:checked + .mailBtn + .boxMail-container{
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.card2{
+    width: 100%;
+    padding: 25px;
+    text-align: center;
+}
+
+.card2 h3{
+    color: #24374e;
+    margin-bottom: 15px;
+}
+
+.card2 h2{
+    font-size: 15px;
+    line-height: 1.6;
+    color: #24374e;
+}
+
+#toggle{
+    display: none;
+}
+
+.song{
+    display: flex;
+    position: absolute;
+    left: 920px;
+    cursor: pointer;
+    z-index: 999;
+}
+
+.popup{
+    position: fixed;
+    top: 75%;
+    left: 900px;
+    transform: translate(-50%, -50%) scale(0.8);
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    font-family: sans-serif;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.3s;
+    z-index: 998;
+}
+
+#toggle:checked + .song + audio + .popup{
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+#aa{
+    transform: translateY(-700px);
+    animation: translateYct 4.5s 4.5s forwards;
+}
+
+#yes, #no{
+    border-radius: 5px;
+    width: 50px;
+    height: 30px;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+#yes{
+    background-color: #52749A;
+}
+
+#no{
+    background-color: #24374e;
+}
+
+.catPopup{
+    position: fixed;
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: white;
+    color: #24374e;
+    padding: 20px;
+    border-radius: 15px;
+    width: 380px;
+    text-align: center;
+    z-index: 2000;
+    transition: 0.3s;
+    font-family: sans-serif;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.catPopup.show{
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.catPopup button{
+    background-color: #52749A;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 15px;
+    margin: 8px;
+    cursor: pointer;
+}
+
+.catPopup a{
+    color: #52749A;
+    font-weight: bold;
+}
+
+#keyMessage,
+#answerMessage{
+    display: none;
+    margin-top: 10px;
+    line-height: 1.5;
+}
+
+.closeBtn{
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 22px;
+    cursor: pointer;
+    color: #24374e;
+    font-weight: bold;
+    z-index: 2000;
+}
+
+.closeBtn:hover{
+    color: red;
+}
